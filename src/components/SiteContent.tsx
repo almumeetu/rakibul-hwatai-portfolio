@@ -1,9 +1,64 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { siteData, type Lang, type LocalizedText } from "@/data/site-data";
 
 const d = siteData;
+const themeStorageKey = "rakib-portfolio-theme";
+type Theme = "light" | "dark";
+const themeListeners = new Set<() => void>();
+let themeSnapshot: Theme | undefined;
+
+function readThemePreference(): Theme {
+  if (typeof window === "undefined") return "light";
+
+  try {
+    const savedTheme = window.localStorage.getItem(themeStorageKey);
+    return savedTheme === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}
+
+function getThemeSnapshot(): Theme {
+  themeSnapshot ??= readThemePreference();
+  return themeSnapshot;
+}
+
+function getServerThemeSnapshot(): Theme {
+  return "light";
+}
+
+function handleThemeStorageChange() {
+  themeSnapshot = readThemePreference();
+  themeListeners.forEach((listener) => listener());
+}
+
+function subscribeToTheme(listener: () => void) {
+  themeListeners.add(listener);
+  if (themeListeners.size === 1 && typeof window !== "undefined") {
+    window.addEventListener("storage", handleThemeStorageChange);
+  }
+
+  return () => {
+    themeListeners.delete(listener);
+    if (themeListeners.size === 0 && typeof window !== "undefined") {
+      window.removeEventListener("storage", handleThemeStorageChange);
+    }
+  };
+}
+
+function saveTheme(theme: Theme) {
+  themeSnapshot = theme;
+  try {
+    window.localStorage.setItem(themeStorageKey, theme);
+  } catch {
+    // The theme still works for this visit when browser storage is unavailable.
+  }
+  themeListeners.forEach((listener) => listener());
+}
 
 function T({ text, lang }: { text: LocalizedText; lang: Lang }) {
   return <>{text[lang]}</>;
@@ -52,46 +107,127 @@ function GlobeIcon() {
   );
 }
 
+function SectionLink({
+  target,
+  children,
+  onActivate,
+  ...linkProps
+}: {
+  target: string;
+  children: ReactNode;
+  onActivate?: () => void;
+  className?: string;
+  "aria-label"?: string;
+  tabIndex?: number;
+}) {
+  function handleClick(event: MouseEvent<HTMLAnchorElement>) {
+    onActivate?.();
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const section = document.getElementById(target);
+    if (!section) return;
+
+    event.preventDefault();
+    if (target === "top") {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    section.scrollIntoView({ block: "start" });
+  }
+
+  return (
+    <Link href="/" data-scroll-target={target} onClick={handleClick} {...linkProps}>
+      {children}
+    </Link>
+  );
+}
+
 const navigation = [
   { id: "about", text: d.nav.about },
   { id: "companies", text: d.nav.companies },
   { id: "products", text: d.nav.products },
+  { id: "services", text: d.nav.services },
   { id: "certifications", text: d.nav.certifications },
   { id: "contact", text: d.nav.contact },
 ];
 
+const socialLinks = [
+  {
+    name: "WhatsApp",
+    action: "Open WhatsApp",
+    detail: d.contact.mobile,
+    href: `https://wa.me/${d.contact.mobile.replace(/\D/g, "")}`,
+  },
+];
+
 export default function SiteContent() {
-  const [lang, setLang] = useState<Lang>("en");
+  const lang: Lang = "en";
   const [menuOpen, setMenuOpen] = useState(false);
+  const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
+
+  useEffect(() => {
+    if (!window.location.hash) return;
+
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${window.location.pathname}${window.location.search}`,
+    );
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
+
+  const themeActionLabel = theme === "light" ? "Switch to dark mode" : "Switch to light mode";
+  const themeButtonLabel = theme === "light" ? "Dark" : "Light";
 
   return (
     <div className="portfolio" lang={lang}>
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand" href="#top" aria-label={d.branding.monogramSub}>
-            <span className="brand-mark">{d.branding.monogram.slice(0, 2)}</span>
-            <span className="brand-copy">
-              <strong>{d.branding.monogramSub}</strong>
-              <span>TEXTILE COLOUR · CHEMISTRY</span>
+          <SectionLink className="brand" target="top" aria-label={`${d.branding.monogramSub} home`}>
+            <span className="brand-logo-frame">
+              <Image
+                className="brand-logo"
+                src="/images/logo/spdg.jpg"
+                alt=""
+                width={474}
+                height={474}
+                preload
+              />
             </span>
-          </a>
+          </SectionLink>
 
           <nav className="desktop-nav" aria-label="Main navigation">
             {navigation.map((item) => (
-              <a key={item.id} href={`#${item.id}`}>
+              <SectionLink key={item.id} target={item.id}>
                 <T text={item.text} lang={lang} />
-              </a>
+              </SectionLink>
             ))}
           </nav>
 
           <div className="header-actions">
             <button
-              className="language-toggle"
+              className="theme-toggle"
               type="button"
-              onClick={() => setLang(lang === "en" ? "bn" : "en")}
-              aria-label={lang === "en" ? "Switch to Bengali" : "Switch to English"}
+              onClick={() => saveTheme(theme === "light" ? "dark" : "light")}
+              aria-label={themeActionLabel}
+              aria-pressed={theme === "dark"}
             >
-              {lang === "en" ? d.langLabel.bn : d.langLabel.en}
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                {theme === "light" ? (
+                  <path d="M16.4 12.8A7.1 7.1 0 0 1 7.2 3.6a7.2 7.2 0 1 0 9.2 9.2Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                ) : (
+                  <>
+                    <circle cx="10" cy="10" r="3.2" stroke="currentColor" strokeWidth="1.5" />
+                    <path d="M10 1.8v1.5m0 13.4v1.5m8.2-8.2h-1.5M3.3 10H1.8m14-5.8-1.1 1.1m-9.4 9.4-1.1 1.1m11.6 0-1.1-1.1m-9.4-9.4L4.2 4.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  </>
+                )}
+              </svg>
+              <span>{themeButtonLabel}</span>
             </button>
             <button
               className={`menu-toggle${menuOpen ? " is-open" : ""}`}
@@ -113,10 +249,10 @@ export default function SiteContent() {
           aria-hidden={!menuOpen}
         >
           {navigation.map((item) => (
-            <a key={item.id} href={`#${item.id}`} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
+            <SectionLink key={item.id} target={item.id} onActivate={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
               <T text={item.text} lang={lang} />
               <ArrowIcon />
-            </a>
+            </SectionLink>
           ))}
         </nav>
       </header>
@@ -127,22 +263,18 @@ export default function SiteContent() {
           <div className="hero-orbit hero-orbit-two" />
           <div className="hero-grid">
             <div className="hero-copy">
-              <div className="eyebrow hero-eyebrow">
-                <span className="status-dot" />
-                <T text={d.hero.kicker} lang={lang} />
-              </div>
-              <h1><T text={d.hero.name} lang={lang} /><span className="name-period">.</span></h1>
+              <h1 className="hero-title"><T text={d.hero.name} lang={lang} /><span className="name-period">.</span></h1>
               <p className="hero-role"><T text={d.hero.role} lang={lang} /></p>
               <p className="hero-tagline"><T text={d.hero.tagline} lang={lang} /></p>
               <p className="hero-intro"><T text={d.hero.intro} lang={lang} /></p>
               <div className="hero-actions">
-                <a className="button button-accent" href="#companies">
+                <SectionLink className="button button-accent" target="companies">
                   <T text={d.hero.ctaPrimary} lang={lang} />
                   <ArrowIcon />
-                </a>
-                <a className="button button-quiet" href="#contact">
+                </SectionLink>
+                <SectionLink className="button button-quiet" target="contact">
                   <T text={d.hero.ctaSecondary} lang={lang} />
-                </a>
+                </SectionLink>
               </div>
               <div className="hero-caption">
                 <span className="caption-line" />
@@ -152,9 +284,15 @@ export default function SiteContent() {
 
             <div className="hero-portrait-wrap">
               <div className="portrait-halo" />
-              <div className="portrait-frame">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/rakibul-cutout.png" alt="Md. Rakibul Islam" className="portrait-image" />
+              <div className="hero-card-frame">
+                <Image
+                  src="/images/img/Professional Corporate Business Card Mockup.png"
+                  alt="SPDG and Hwa Tai Industry business card mockup"
+                  width={1536}
+                  height={1024}
+                  className="hero-card-image"
+                  preload
+                />
               </div>
               <div className="portrait-note">
                 <span className="note-symbol">R.</span>
@@ -174,10 +312,10 @@ export default function SiteContent() {
                 <span><T text={stat.label} lang={lang} /></span>
               </div>
             ))}
-            <a href="#about" className="scroll-cue">
+            <SectionLink target="about" className="scroll-cue">
               <span>SCROLL TO EXPLORE</span>
               <span className="scroll-cue-line" />
-            </a>
+            </SectionLink>
           </div>
         </section>
 
@@ -192,10 +330,17 @@ export default function SiteContent() {
               {d.about.paragraphs.map((paragraph, index) => (
                 <p key={index}><T text={paragraph} lang={lang} /></p>
               ))}
-              <a href="#contact" className="text-link">
+              <Image
+                className="about-portrait"
+                src="/images/img/rakib.jpeg"
+                alt="Md. Rakibul Islam working in his office"
+                width={864}
+                height={1152}
+              />
+              <SectionLink target="contact" className="text-link">
                 <T text={d.hero.ctaSecondary} lang={lang} />
                 <ArrowIcon />
-              </a>
+              </SectionLink>
             </div>
             <div className="highlight-list">
               {d.about.highlights.map((highlight, index) => (
@@ -221,12 +366,52 @@ export default function SiteContent() {
             </div>
             <span className="section-aside">THAILAND <i>·</i> BANGLADESH <i>·</i> TAIWAN <i>·</i> PAKISTAN</span>
           </div>
+          <div className="group-identity" aria-label={d.companies.subheading[lang]}>
+            <div className="group-identity-brand">
+              <span className="group-identity-label"><T text={d.companies.identityLabels.parent} lang={lang} /></span>
+              <div className="group-identity-logo-frame">
+                <Image
+                  className="group-identity-logo group-identity-logo-parent"
+                  src="/images/logo/siampro-logo.png"
+                  alt="Siam Pro Dyechem Group"
+                  width={273}
+                  height={65}
+                />
+              </div>
+            </div>
+            <div className="group-identity-connector" aria-hidden="true">
+              <span className="group-identity-line" />
+              <span className="group-identity-relationship"><T text={d.companies.identityLabels.relationship} lang={lang} /></span>
+              <span className="group-identity-line" />
+            </div>
+            <div className="group-identity-brand">
+              <span className="group-identity-label"><T text={d.companies.identityLabels.company} lang={lang} /></span>
+              <div className="group-identity-logo-frame">
+                <Image
+                  className="group-identity-logo group-identity-logo-company"
+                  src="/images/logo/hwa-tai-logo.png"
+                  alt="Hwa Tai Industry"
+                  width={132}
+                  height={150}
+                />
+              </div>
+            </div>
+          </div>
           <div className="company-grid">
             {d.companies.items.map((company, index) => (
               <article className="company-card" key={index}>
                 <div className="company-card-top">
                   <span className="company-number">0{index + 1}</span>
                   <span className="company-location"><PinIcon /><T text={company.location} lang={lang} /></span>
+                </div>
+                <div className="company-card-logo" aria-hidden="true">
+                  <Image
+                    className="company-card-logo-image"
+                    src={company.logo}
+                    alt=""
+                    width={273}
+                    height={150}
+                  />
                 </div>
                 <div className="company-card-body">
                   <span className="company-role"><T text={company.role} lang={lang} /></span>
@@ -248,9 +433,10 @@ export default function SiteContent() {
           </div>
           <div className="product-grid">
             {d.products.groups.map((group, index) => (
-              <article className="product-card" key={index}>
+              <article className={`product-card${index === d.products.groups.length - 1 ? " product-card-care" : ""}`} key={index}>
                 <div className="product-card-heading">
-                  <span>0{index + 1}</span>
+                  <span className="product-card-index">0{index + 1}</span>
+                  <span className="product-card-count">{String(group.items.length).padStart(2, "0")} items</span>
                   <ArrowIcon />
                 </div>
                 <h3><T text={group.title} lang={lang} /></h3>
@@ -264,9 +450,36 @@ export default function SiteContent() {
           </div>
         </section>
 
+        <section id="services" className="content-section services-section">
+          <div className="section-heading section-heading-row">
+            <div>
+              <span className="section-index">04 — CUSTOMER SUPPORT</span>
+              <p className="section-kicker"><T text={d.services.heading} lang={lang} /></p>
+              <h2><T text={d.services.subheading} lang={lang} /></h2>
+            </div>
+          </div>
+          <div className="service-grid">
+            {d.services.items.map((service) => (
+              <article className="service-card" key={service.code}>
+                <div className="service-card-top">
+                  <span>{service.code}</span>
+                  <ArrowIcon />
+                </div>
+                <h3><T text={service.title} lang={lang} /></h3>
+                <p><T text={service.desc} lang={lang} /></p>
+                <ul>
+                  {service.points.map((point, index) => (
+                    <li key={index}><span className="product-bullet" /><T text={point} lang={lang} /></li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section id="certifications" className="content-section credentials-section">
           <div className="credentials-intro">
-            <span className="section-index">04 — TRUST, BUILT IN</span>
+            <span className="section-index">05 — TRUST, BUILT IN</span>
             <p className="section-kicker"><T text={d.certifications.heading} lang={lang} /></p>
             <h2><T text={d.certifications.subheading} lang={lang} /></h2>
           </div>
@@ -283,7 +496,7 @@ export default function SiteContent() {
 
         <section id="contact" className="content-section contact-section">
           <div className="contact-intro">
-            <span className="section-index">05 — LET&apos;S TALK</span>
+            <span className="section-index">06 — LET&apos;S TALK</span>
             <p className="section-kicker"><T text={d.contact.heading} lang={lang} /></p>
             <h2><T text={d.contact.subheading} lang={lang} /></h2>
             <a className="button button-dark" href={`mailto:${d.contact.email}`}>
@@ -339,15 +552,59 @@ export default function SiteContent() {
             </div>
           </div>
         </section>
+        <section className="content-section social-section" aria-labelledby="social-title">
+          <div className="social-layout">
+            <div className="social-intro">
+              <span className="section-index">07 — CONNECT ONLINE</span>
+              <h2 id="social-title">Connect with Rakib</h2>
+              <p>Get textile product updates or send Rakib a business enquiry directly on WhatsApp.</p>
+            </div>
+            <div className="social-links">
+              {socialLinks.map((social) => (
+                <a
+                  className="social-link"
+                  href={social.href}
+                  key={social.name}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Message Rakib on WhatsApp at ${social.detail}`}
+                >
+                  <span className="social-link-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                      <path d="M16.1 4.5A11.4 11.4 0 0 0 6.2 21.6l-1.5 5.8 5.9-1.5a11.4 11.4 0 1 0 5.5-21.4Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                      <path d="M12.1 10.4c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.8c.2.2 2.5 3.8 6.1 5.2 3 .1 3.6.1 4.3-.2.7-.3 2-1 2.3-1.8s.3-1.6.2-1.8c-.1-.2-.4-.3-.9-.5l-2.6-1.2c-.3-.1-.6-.2-.8.2s-.9 1.2-1.1 1.4c-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2.1-.5 0-.6l-1.2-2.6Z" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <span className="social-link-copy">
+                    <small>{social.name} · Direct message</small>
+                    <strong>Message Rakib</strong>
+                    <span>{social.detail}</span>
+                  </span>
+                  <span className="social-link-action">
+                    {social.action}
+                    <ArrowIcon />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       <footer className="site-footer">
-        <a className="footer-brand" href="#top">{d.branding.monogram}<span>.</span></a>
+        <SectionLink className="footer-brand" target="top" aria-label="Hwa Tai Industry, back to top">
+          <Image
+            src="/images/logo/hwa-tai-logo.png"
+            alt="Hwa Tai Industry"
+            width={132}
+            height={150}
+          />
+        </SectionLink>
         <div className="footer-copy">
           <p><T text={d.footer.tagline} lang={lang} /></p>
           <small><T text={d.footer.rights} lang={lang} /></small>
         </div>
-        <a className="back-to-top" href="#top"><T text={d.footer.backToTop} lang={lang} /><span>↑</span></a>
+        <SectionLink className="back-to-top" target="top"><T text={d.footer.backToTop} lang={lang} /><span>↑</span></SectionLink>
       </footer>
     </div>
   );

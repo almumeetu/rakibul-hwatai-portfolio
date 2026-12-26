@@ -6,7 +6,6 @@ export interface LocalizedText {
 }
 
 export interface SiteData {
-  langLabel: Record<Lang, string>;
   theme: {
     primary: string;
     primaryDark: string;
@@ -19,7 +18,6 @@ export interface SiteData {
     monogramSub: string;
   };
   hero: {
-    kicker: LocalizedText;
     name: LocalizedText;
     role: LocalizedText;
     tagline: LocalizedText;
@@ -41,7 +39,13 @@ export interface SiteData {
     heading: LocalizedText;
     subheading: LocalizedText;
     additionalEntities: LocalizedText;
+    identityLabels: {
+      parent: LocalizedText;
+      relationship: LocalizedText;
+      company: LocalizedText;
+    };
     items: {
+      logo: string;
       name: LocalizedText;
       role: LocalizedText;
       desc: LocalizedText;
@@ -54,6 +58,16 @@ export interface SiteData {
     groups: {
       title: LocalizedText;
       items: LocalizedText[];
+    }[];
+  };
+  services: {
+    heading: LocalizedText;
+    subheading: LocalizedText;
+    items: {
+      title: LocalizedText;
+      code: string;
+      desc: LocalizedText;
+      points: LocalizedText[];
     }[];
   };
   certifications: {
@@ -89,13 +103,13 @@ export interface SiteData {
     about: LocalizedText;
     companies: LocalizedText;
     products: LocalizedText;
+    services: LocalizedText;
     certifications: LocalizedText;
     contact: LocalizedText;
   };
 }
 
 export const siteData: SiteData = {
-  langLabel: { en: "EN", bn: "বাং" },
   theme: {
     primary: "#1d4ed8",
     primaryDark: "#1e3a8a",
@@ -108,7 +122,6 @@ export const siteData: SiteData = {
     monogramSub: "SIAM PRO DYECHEM",
   },
   hero: {
-    kicker: { en: "Hwa Tai Industry · Bangladesh", bn: "হোয়া তাই ইন্ডাস্ট্রি · বাংলাদেশ" },
     name: { en: "Md. Rakibul Islam", bn: "মোঃ রাকিবুল ইসলাম" },
     role: { en: "Manager — Sales & Business Development", bn: "ম্যানেজার — সেলস ও বিজনেস ডেভেলপমেন্ট" },
     tagline: {
@@ -153,12 +166,18 @@ export const siteData: SiteData = {
   companies: {
     heading: { en: "Company & group context", bn: "কোম্পানি ও গ্রুপ পরিচিতি" },
     subheading: { en: "Hwa Tai Industry is part of Siam Pro Dyechem Group.", bn: "Hwa Tai Industry, Siam Pro Dyechem Group-এর অংশ।" },
+    identityLabels: {
+      parent: { en: "PARENT GROUP", bn: "মূল গ্রুপ" },
+      relationship: { en: "PART OF", bn: "এর অংশ" },
+      company: { en: "GROUP COMPANY", bn: "গ্রুপ প্রতিষ্ঠান" },
+    },
     additionalEntities: {
       en: "Other group entities listed on the Hwa Tai business card: Piriya Property Development Co., Ltd.; Progress Chemical Co., Ltd. (Taiwan); Siam Pro (Private) Limited (Pakistan).",
       bn: "Hwa Tai-এর বিজনেস কার্ডে উল্লেখিত আরও গ্রুপ প্রতিষ্ঠান: Piriya Property Development Co., Ltd.; Progress Chemical Co., Ltd. (Taiwan); Siam Pro (Private) Limited (Pakistan)।",
     },
     items: [
       {
+        logo: "/images/logo/hwa-tai-logo.png",
         name: { en: "Hwa Tai Industry Co., Ltd.", bn: "হোয়া তাই ইন্ডাস্ট্রি কো., লিমিটেড" },
         role: { en: "Colorants division · est. 1992", bn: "কালার্যান্টস বিভাগ · প্রতিষ্ঠিত ১৯৯২" },
         desc: {
@@ -168,6 +187,7 @@ export const siteData: SiteData = {
         location: { en: "Samut Prakan, Thailand", bn: "সমুত প্রাকান, থাইল্যান্ড" },
       },
       {
+        logo: "/images/logo/siampro-logo.png",
         name: { en: "Siam Pro (Thailand) Co., Ltd.", bn: "সিয়াম প্রো (থাইল্যান্ড) কো., লিমিটেড" },
         role: { en: "Textile auxiliaries · est. 1987", bn: "টেক্সটাইল অক্সিলিয়ারি · প্রতিষ্ঠিত ১৯৮৭" },
         desc: {
@@ -177,6 +197,7 @@ export const siteData: SiteData = {
         location: { en: "Samut Sakhon, Thailand", bn: "সমুত সাখোন, থাইল্যান্ড" },
       },
       {
+        logo: "/images/logo/siam-takam-logo.png",
         name: { en: "Siam Takamatsu Chemical Co., Ltd.", bn: "সিয়াম তাকামাতসু কেমিক্যাল কো., লিমিটেড" },
         role: { en: "Joint venture · est. 2002", bn: "যৌথ উদ্যোগ · প্রতিষ্ঠিত ২০০২" },
         desc: {
@@ -186,6 +207,7 @@ export const siteData: SiteData = {
         location: { en: "Thailand", bn: "থাইল্যান্ড" },
       },
       {
+        logo: "/images/logo/protex-logo.png",
         name: { en: "Protex Chemicals Co., Ltd.", bn: "প্রোটেক্স কেমিক্যালস কো., লিমিটেড" },
         role: { en: "Basic chemicals · est. 1991", bn: "বেসিক কেমিক্যালস · প্রতিষ্ঠিত ১৯৯১" },
         desc: {
@@ -195,6 +217,7 @@ export const siteData: SiteData = {
         location: { en: "Thailand", bn: "থাইল্যান্ড" },
       },
       {
+        logo: "/images/logo/hwa-tai-logo.png",
         name: { en: "Hwa Tai Industry Bangladesh", bn: "হোয়া তাই ইন্ডাস্ট্রি বাংলাদেশ" },
         role: { en: "Bangladesh office · since 2009", bn: "বাংলাদেশ অফিস · ২০০৯ সাল থেকে" },
         desc: {
@@ -244,6 +267,51 @@ export const siteData: SiteData = {
           { en: "Laundry chemicals", bn: "লন্ড্রি কেমিক্যালস" },
           { en: "Chemical dispensing equipment", bn: "কেমিক্যাল ডিসপেন্সিং যন্ত্রপাতি" },
           { en: "After-sales support", bn: "বিক্রয়-পরবর্তী সহায়তা" },
+        ],
+      },
+    ],
+  },
+  services: {
+    heading: { en: "Technical Services", bn: "টেকনিক্যাল সেবা" },
+    subheading: { en: "Support before, during and after production.", bn: "প্রোডাকশনের আগে, সময়ে ও পরে সহায়তা।" },
+    items: [
+      {
+        title: { en: "On-Site Service", bn: "অন-সাইট সেবা" },
+        code: "01",
+        desc: {
+          en: "Factory-level technical support for process trials, shade evaluation and production troubleshooting.",
+          bn: "প্রক্রিয়া ট্রায়াল, শেড মূল্যায়ন ও উৎপাদন সমস্যার সমাধানে ফ্যাক্টরি-ভিত্তিক টেকনিক্যাল সহায়তা।",
+        },
+        points: [
+          { en: "Lab-to-bulk matching", bn: "ল্যাব-টু-বাল্ক ম্যাচিং" },
+          { en: "Dyeing & printing trials", bn: "ডাইং ও প্রিন্টিং ট্রায়াল" },
+          { en: "Process troubleshooting", bn: "প্রসেস ট্রাবলশুটিং" },
+        ],
+      },
+      {
+        title: { en: "In-House Laboratory", bn: "ইন-হাউস ল্যাব" },
+        code: "02",
+        desc: {
+          en: "Application work for quality, compatibility and reproducibility of textile chemicals and dyes.",
+          bn: "টেক্সটাইল কেমিক্যালস ও ডাইয়ের গুণগত মান, সামঞ্জস্যতা ও পুনরুৎপাদনযোগ্যতার জন্য অ্যাপ্লিকেশন সাপোর্ট।",
+        },
+        points: [
+          { en: "Fastness evaluation", bn: "ফাস্টনেস মূল্যায়ন" },
+          { en: "Product compatibility", bn: "পণ্য সামঞ্জস্যতা" },
+          { en: "Shade & recipe study", bn: "শেড ও রেসিপি স্টাডি" },
+        ],
+      },
+      {
+        title: { en: "Online Support", bn: "অনলাইন সহায়তা" },
+        code: "03",
+        desc: {
+          en: "Responsive remote support for enquiries, documentation and repeatable customer service.",
+          bn: "প্রশ্ন, ডকুমেন্টেশন ও নির্ভরযোগ্য কাস্টমার সেবার জন্য দ্রুত রিমোট সাপোর্ট।",
+        },
+        points: [
+          { en: "Technical discussion", bn: "টেকনিক্যাল আলোচনা" },
+          { en: "Product information", bn: "পণ্যের তথ্য" },
+          { en: "Documentation support", bn: "ডকুমেন্টেশন সহায়তা" },
         ],
       },
     ],
@@ -302,6 +370,7 @@ export const siteData: SiteData = {
     about: { en: "About", bn: "আমার সম্পর্কে" },
     companies: { en: "Group", bn: "গ্রুপ" },
     products: { en: "Products", bn: "পণ্য" },
+    services: { en: "Services", bn: "সেবা" },
     certifications: { en: "Certifications", bn: "সার্টিফিকেশন" },
     contact: { en: "Contact", bn: "যোগাযোগ" },
   },
