@@ -1,64 +1,10 @@
-"use client";
-
 import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { siteData, type Lang, type LocalizedText } from "@/data/site-data";
+import MobileNavigation from "@/components/MobileNavigation";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const d = siteData;
-const themeStorageKey = "rakib-portfolio-theme";
-type Theme = "light" | "dark";
-const themeListeners = new Set<() => void>();
-let themeSnapshot: Theme | undefined;
-
-function readThemePreference(): Theme {
-  if (typeof window === "undefined") return "light";
-
-  try {
-    const savedTheme = window.localStorage.getItem(themeStorageKey);
-    return savedTheme === "dark" ? "dark" : "light";
-  } catch {
-    return "light";
-  }
-}
-
-function getThemeSnapshot(): Theme {
-  themeSnapshot ??= readThemePreference();
-  return themeSnapshot;
-}
-
-function getServerThemeSnapshot(): Theme {
-  return "light";
-}
-
-function handleThemeStorageChange() {
-  themeSnapshot = readThemePreference();
-  themeListeners.forEach((listener) => listener());
-}
-
-function subscribeToTheme(listener: () => void) {
-  themeListeners.add(listener);
-  if (themeListeners.size === 1 && typeof window !== "undefined") {
-    window.addEventListener("storage", handleThemeStorageChange);
-  }
-
-  return () => {
-    themeListeners.delete(listener);
-    if (themeListeners.size === 0 && typeof window !== "undefined") {
-      window.removeEventListener("storage", handleThemeStorageChange);
-    }
-  };
-}
-
-function saveTheme(theme: Theme) {
-  themeSnapshot = theme;
-  try {
-    window.localStorage.setItem(themeStorageKey, theme);
-  } catch {
-    // The theme still works for this visit when browser storage is unavailable.
-  }
-  themeListeners.forEach((listener) => listener());
-}
 
 function T({ text, lang }: { text: LocalizedText; lang: Lang }) {
   return <>{text[lang]}</>;
@@ -110,36 +56,17 @@ function GlobeIcon() {
 function SectionLink({
   target,
   children,
-  onActivate,
   ...linkProps
 }: {
   target: string;
   children: ReactNode;
-  onActivate?: () => void;
   className?: string;
   "aria-label"?: string;
-  tabIndex?: number;
 }) {
-  function handleClick(event: MouseEvent<HTMLAnchorElement>) {
-    onActivate?.();
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    const section = document.getElementById(target);
-    if (!section) return;
-
-    event.preventDefault();
-    if (target === "top") {
-      window.scrollTo({ top: 0, behavior: "auto" });
-      return;
-    }
-
-    section.scrollIntoView({ block: "start" });
-  }
-
   return (
-    <Link href="/" data-scroll-target={target} onClick={handleClick} {...linkProps}>
+    <a href={`#${target}`} {...linkProps}>
       {children}
-    </Link>
+    </a>
   );
 }
 
@@ -150,6 +77,13 @@ const navigation = [
   { id: "services", text: d.nav.services },
   { id: "certifications", text: d.nav.certifications },
   { id: "contact", text: d.nav.contact },
+];
+
+const groupCountries = [
+  { name: "THAILAND", flag: "🇹🇭" },
+  { name: "BANGLADESH", flag: "🇧🇩" },
+  { name: "TAIWAN", flag: "🇹🇼" },
+  { name: "PAKISTAN", flag: "🇵🇰" },
 ];
 
 const socialLinks = [
@@ -163,26 +97,6 @@ const socialLinks = [
 
 export default function SiteContent() {
   const lang: Lang = "en";
-  const [menuOpen, setMenuOpen] = useState(false);
-  const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
-
-  useEffect(() => {
-    if (!window.location.hash) return;
-
-    window.history.replaceState(
-      window.history.state,
-      "",
-      `${window.location.pathname}${window.location.search}`,
-    );
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
-  }, [theme]);
-
-  const themeActionLabel = theme === "light" ? "Switch to dark mode" : "Switch to light mode";
-  const themeButtonLabel = theme === "light" ? "Dark" : "Light";
 
   return (
     <div className="portfolio" lang={lang}>
@@ -196,7 +110,6 @@ export default function SiteContent() {
                 alt=""
                 width={474}
                 height={474}
-                preload
               />
             </span>
           </SectionLink>
@@ -210,51 +123,10 @@ export default function SiteContent() {
           </nav>
 
           <div className="header-actions">
-            <button
-              className="theme-toggle"
-              type="button"
-              onClick={() => saveTheme(theme === "light" ? "dark" : "light")}
-              aria-label={themeActionLabel}
-              aria-pressed={theme === "dark"}
-            >
-              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
-                {theme === "light" ? (
-                  <path d="M16.4 12.8A7.1 7.1 0 0 1 7.2 3.6a7.2 7.2 0 1 0 9.2 9.2Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                ) : (
-                  <>
-                    <circle cx="10" cy="10" r="3.2" stroke="currentColor" strokeWidth="1.5" />
-                    <path d="M10 1.8v1.5m0 13.4v1.5m8.2-8.2h-1.5M3.3 10H1.8m14-5.8-1.1 1.1m-9.4 9.4-1.1 1.1m11.6 0-1.1-1.1m-9.4-9.4L4.2 4.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  </>
-                )}
-              </svg>
-              <span>{themeButtonLabel}</span>
-            </button>
-            <button
-              className={`menu-toggle${menuOpen ? " is-open" : ""}`}
-              type="button"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-navigation"
-            >
-              <span />
-              <span />
-            </button>
+            <ThemeToggle />
+            <MobileNavigation items={navigation.map((item) => ({ id: item.id, label: item.text[lang] }))} />
           </div>
         </div>
-        <nav
-          id="mobile-navigation"
-          className={`mobile-nav${menuOpen ? " is-open" : ""}`}
-          aria-label="Mobile navigation"
-          aria-hidden={!menuOpen}
-        >
-          {navigation.map((item) => (
-            <SectionLink key={item.id} target={item.id} onActivate={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
-              <T text={item.text} lang={lang} />
-              <ArrowIcon />
-            </SectionLink>
-          ))}
-        </nav>
       </header>
 
       <main id="top">
@@ -268,7 +140,7 @@ export default function SiteContent() {
               <p className="hero-tagline"><T text={d.hero.tagline} lang={lang} /></p>
               <p className="hero-intro"><T text={d.hero.intro} lang={lang} /></p>
               <div className="hero-actions">
-                <SectionLink className="button button-accent" target="companies">
+                <SectionLink className="button button-accent" target="services">
                   <T text={d.hero.ctaPrimary} lang={lang} />
                   <ArrowIcon />
                 </SectionLink>
@@ -286,12 +158,14 @@ export default function SiteContent() {
               <div className="portrait-halo" />
               <div className="hero-card-frame">
                 <Image
-                  src="/images/img/Professional Corporate Business Card Mockup.png"
+                  src="/images/img/hero-business-card.webp"
                   alt="SPDG and Hwa Tai Industry business card mockup"
-                  width={1536}
-                  height={1024}
+                  width={1080}
+                  height={720}
                   className="hero-card-image"
                   preload
+                  fetchPriority="high"
+                  unoptimized
                 />
               </div>
               <div className="portrait-note">
@@ -321,7 +195,6 @@ export default function SiteContent() {
 
         <section id="about" className="content-section about-section">
           <div className="section-heading">
-            <span className="section-index">01 — THE APPROACH</span>
             <p className="section-kicker"><T text={d.about.heading} lang={lang} /></p>
             <h2><T text={d.about.subheading} lang={lang} /></h2>
           </div>
@@ -360,11 +233,17 @@ export default function SiteContent() {
         <section id="companies" className="content-section group-section">
           <div className="section-heading section-heading-row">
             <div>
-              <span className="section-index">02 — A GLOBAL NETWORK</span>
               <p className="section-kicker"><T text={d.companies.heading} lang={lang} /></p>
               <h2><T text={d.companies.subheading} lang={lang} /></h2>
             </div>
-            <span className="section-aside">THAILAND <i>·</i> BANGLADESH <i>·</i> TAIWAN <i>·</i> PAKISTAN</span>
+            <ul className="section-aside" aria-label="Group countries">
+              {groupCountries.map((country) => (
+                <li className="section-country-chip" key={country.name}>
+                  <span className="section-country-flag" aria-hidden="true">{country.flag}</span>
+                  <span>{country.name}</span>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="group-identity" aria-label={d.companies.subheading[lang]}>
             <div className="group-identity-brand">
@@ -404,7 +283,7 @@ export default function SiteContent() {
                   <span className="company-number">0{index + 1}</span>
                   <span className="company-location"><PinIcon /><T text={company.location} lang={lang} /></span>
                 </div>
-                <div className="company-card-logo" aria-hidden="true">
+                <div className={`company-card-logo${company.logoWordmark ? " company-card-logo-with-wordmark" : ""}`} aria-hidden="true">
                   <Image
                     className="company-card-logo-image"
                     src={company.logo}
@@ -412,6 +291,12 @@ export default function SiteContent() {
                     width={273}
                     height={150}
                   />
+                  {company.logoWordmark && (
+                    <span className="company-card-logo-wordmark">
+                      <strong><T text={company.logoWordmark.primary} lang={lang} /></strong>
+                      <small><T text={company.logoWordmark.secondary} lang={lang} /></small>
+                    </span>
+                  )}
                 </div>
                 <div className="company-card-body">
                   <span className="company-role"><T text={company.role} lang={lang} /></span>
@@ -427,7 +312,6 @@ export default function SiteContent() {
 
         <section id="products" className="content-section products-section">
           <div className="section-heading">
-            <span className="section-index">03 — MADE FOR TEXTILES</span>
             <p className="section-kicker"><T text={d.products.heading} lang={lang} /></p>
             <h2><T text={d.products.subheading} lang={lang} /></h2>
           </div>
@@ -451,12 +335,9 @@ export default function SiteContent() {
         </section>
 
         <section id="services" className="content-section services-section">
-          <div className="section-heading section-heading-row">
-            <div>
-              <span className="section-index">04 — CUSTOMER SUPPORT</span>
-              <p className="section-kicker"><T text={d.services.heading} lang={lang} /></p>
-              <h2><T text={d.services.subheading} lang={lang} /></h2>
-            </div>
+          <div className="section-heading service-heading">
+            <p className="section-kicker"><T text={d.services.heading} lang={lang} /></p>
+            <h2><T text={d.services.subheading} lang={lang} /></h2>
           </div>
           <div className="service-grid">
             {d.services.items.map((service) => (
@@ -479,7 +360,6 @@ export default function SiteContent() {
 
         <section id="certifications" className="content-section credentials-section">
           <div className="credentials-intro">
-            <span className="section-index">05 — TRUST, BUILT IN</span>
             <p className="section-kicker"><T text={d.certifications.heading} lang={lang} /></p>
             <h2><T text={d.certifications.subheading} lang={lang} /></h2>
           </div>
@@ -496,7 +376,6 @@ export default function SiteContent() {
 
         <section id="contact" className="content-section contact-section">
           <div className="contact-intro">
-            <span className="section-index">06 — LET&apos;S TALK</span>
             <p className="section-kicker"><T text={d.contact.heading} lang={lang} /></p>
             <h2><T text={d.contact.subheading} lang={lang} /></h2>
             <a className="button button-dark" href={`mailto:${d.contact.email}`}>
@@ -508,13 +387,35 @@ export default function SiteContent() {
             <div className="office-grid">
               {d.contact.offices.map((office, index) => (
                 <article className="office-card" key={index}>
-                  <span className="contact-icon"><PinIcon /></span>
+                  <div className="office-card-heading">
+                    <span className="contact-icon"><PinIcon /></span>
+                    <span className="office-region"><T text={office.region} lang={lang} /></span>
+                  </div>
                   <h3><T text={office.title} lang={lang} /></h3>
                   <address>
                     {office.lines.map((line, lineIndex) => (
                       <span key={lineIndex}><T text={line} lang={lang} /></span>
                     ))}
                   </address>
+                  <div className="office-map-frame">
+                    <iframe
+                      title={`${office.title[lang]} location map`}
+                      src={`https://maps.google.com/maps?q=${encodeURIComponent(office.mapQuery)}&z=15&output=embed`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      allowFullScreen
+                    />
+                  </div>
+                  <a
+                    className="office-map-link"
+                    aria-label={`Open ${office.title[lang]} in Google Maps`}
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.mapQuery)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Open in Google Maps</span>
+                    <ArrowIcon />
+                  </a>
                 </article>
               ))}
             </div>
@@ -555,7 +456,6 @@ export default function SiteContent() {
         <section className="content-section social-section" aria-labelledby="social-title">
           <div className="social-layout">
             <div className="social-intro">
-              <span className="section-index">07 — CONNECT ONLINE</span>
               <h2 id="social-title">Connect with Rakib</h2>
               <p>Get textile product updates or send Rakib a business enquiry directly on WhatsApp.</p>
             </div>

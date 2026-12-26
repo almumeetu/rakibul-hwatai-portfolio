@@ -46,6 +46,7 @@ export interface SiteData {
     };
     items: {
       logo: string;
+      logoWordmark?: { primary: LocalizedText; secondary: LocalizedText };
       name: LocalizedText;
       role: LocalizedText;
       desc: LocalizedText;
@@ -80,7 +81,9 @@ export interface SiteData {
     subheading: LocalizedText;
     offices: {
       title: LocalizedText;
+      region: LocalizedText;
       lines: LocalizedText[];
+      mapQuery: string;
     }[];
     phoneLabel: LocalizedText;
     mobileLabel: LocalizedText;
@@ -125,46 +128,46 @@ export const siteData: SiteData = {
     name: { en: "Md. Rakibul Islam", bn: "মোঃ রাকিবুল ইসলাম" },
     role: { en: "Manager — Sales & Business Development", bn: "ম্যানেজার — সেলস ও বিজনেস ডেভেলপমেন্ট" },
     tagline: {
-      en: "Textile dyes, auxiliaries & business development.",
-      bn: "টেক্সটাইল ডাই, অক্সিলিয়ারি ও বিজনেস ডেভেলপমেন্ট।",
+      en: "Helping Bangladesh’s textile makers get the right dyes and auxiliaries.",
+      bn: "বাংলাদেশের টেক্সটাইল শিল্পের জন্য সঠিক ডাই ও অক্সিলিয়ারি পৌঁছে দিতে কাজ করি।",
     },
     intro: {
-      en: "I work in sales and business development for Hwa Tai Industry in Bangladesh. Hwa Tai is the colorants division of Siam Pro Dyechem Group, with a published range of textile dyes and pigment emulsions.",
-      bn: "আমি বাংলাদেশে Hwa Tai Industry-এর সেলস ও বিজনেস ডেভেলপমেন্ট বিভাগে কাজ করি। Hwa Tai হলো Siam Pro Dyechem Group-এর কালার্যান্টস বিভাগ; তাদের প্রকাশিত পণ্যের মধ্যে টেক্সটাইল ডাই ও পিগমেন্ট ইমালশন রয়েছে।",
+      en: "I lead sales and business development for Hwa Tai Industry in Bangladesh. I work with textile mills and garment manufacturers on dyes, auxiliaries, product enquiries and follow-through with technical teams.",
+      bn: "আমি বাংলাদেশে Hwa Tai Industry-এর সেলস ও বিজনেস ডেভেলপমেন্ট পরিচালনা করি। টেক্সটাইল মিল ও পোশাক প্রস্তুতকারকদের ডাই, অক্সিলিয়ারি, পণ্যের চাহিদা এবং টেকনিক্যাল টিমের সঙ্গে পরবর্তী সহায়তা নিয়ে কাজ করি।",
     },
     portraitNoteTitle: { en: "Hwa Tai Bangladesh", bn: "হোয়া তাই বাংলাদেশ" },
     portraitNoteText: { en: "Sales & Business Development", bn: "সেলস ও বিজনেস ডেভেলপমেন্ট" },
     location: { en: "Bangladesh office · Uttara, Dhaka", bn: "বাংলাদেশ অফিস · উত্তরা, ঢাকা" },
-    ctaPrimary: { en: "View Our Group", bn: "আমাদের গ্রুপ দেখুন" },
+    ctaPrimary: { en: "What I Do", bn: "আমি যা করি" },
     ctaSecondary: { en: "Contact Me", bn: "যোগাযোগ করুন" },
     stats: [
-      { value: "1987", label: { en: "Siam Pro founded", bn: "সিয়াম প্রো প্রতিষ্ঠিত" } },
+      { value: "10+", label: { en: "Years in sales & BD", bn: "সেলস ও বিজনেস ডেভেলপমেন্টে বছর" } },
       { value: "1992", label: { en: "Hwa Tai founded", bn: "হোয়া তাই প্রতিষ্ঠিত" } },
-      { value: "2008", label: { en: "Joined the group", bn: "গ্রুপে যুক্ত" } },
-      { value: "2009", label: { en: "In Bangladesh", bn: "বাংলাদেশে কার্যক্রম" } },
+      { value: "2008", label: { en: "Hwa Tai joined SPDG", bn: "Hwa Tai, SPDG-তে যুক্ত হয়" } },
+      { value: "2009", label: { en: "Hwa Tai in Bangladesh", bn: "বাংলাদেশে Hwa Tai" } },
     ],
   },
   about: {
     heading: { en: "About Me", bn: "আমার সম্পর্কে" },
-    subheading: { en: "Sales & business development at Hwa Tai Industry, Bangladesh.", bn: "বাংলাদেশে Hwa Tai Industry-এর সেলস ও বিজনেস ডেভেলপমেন্ট।" },
+    subheading: { en: "Sales, product guidance and customer support for Bangladesh’s textile industry.", bn: "বাংলাদেশের টেক্সটাইল শিল্পে সেলস, পণ্য পরামর্শ ও গ্রাহক সহায়তা।" },
     paragraphs: [
       {
-        en: "I serve as Manager — Sales & Business Development at Hwa Tai Industry Co., Ltd., working from the Bangladesh office in Uttara, Dhaka.",
-        bn: "আমি Hwa Tai Industry Co., Ltd.-এ Manager — Sales & Business Development হিসেবে দায়িত্ব পালন করি এবং ঢাকার উত্তরা বাংলাদেশ অফিস থেকে কাজ করি।",
+        en: "I’m Rakibul Islam, Manager — Sales & Business Development at Hwa Tai Industry in Bangladesh. I bring 10+ years of experience in textile chemical sales, customer relationships and business development.",
+        bn: "আমি রাকিবুল ইসলাম, বাংলাদেশে Hwa Tai Industry-এর Manager — Sales & Business Development। টেক্সটাইল কেমিক্যালস সেলস, গ্রাহক সম্পর্ক ও বিজনেস ডেভেলপমেন্টে আমার ১০ বছরের বেশি অভিজ্ঞতা রয়েছে।",
       },
       {
-        en: "Hwa Tai is the group's colorants division. It was established in 1992 and joined Siam Pro Dyechem Group in 2008. Its published range includes reactive, disperse, acid and acrylic dyes, plus pigment emulsions.",
-        bn: "Hwa Tai গ্রুপের কালার্যান্টস বিভাগ। প্রতিষ্ঠানটি ১৯৯২ সালে প্রতিষ্ঠিত হয় এবং ২০০৮ সালে Siam Pro Dyechem Group-এর অধীনে আসে। প্রকাশিত পণ্য তালিকায় রিয়েক্টিভ, ডিসপার্স, অ্যাসিড ও অ্যাক্রিলিক ডাই এবং পিগমেন্ট ইমালশন রয়েছে।",
+        en: "I support textile mills, garment manufacturers and dyeing, printing and finishing units across Bangladesh. My work covers customer enquiries, product selection, commercial follow-up and coordination with technical colleagues on application support.",
+        bn: "আমি বাংলাদেশের টেক্সটাইল মিল, পোশাক প্রস্তুতকারক এবং ডাইং, প্রিন্টিং ও ফিনিশিং ইউনিটকে সহায়তা করি। গ্রাহকের প্রশ্ন, পণ্য নির্বাচন, বাণিজ্যিক ফলো-আপ এবং অ্যাপ্লিকেশন সহায়তায় টেকনিক্যাল সহকর্মীদের সঙ্গে সমন্বয় করি।",
       },
     ],
     highlights: [
-      { title: { en: "Dyes & pigments", bn: "ডাই ও পিগমেন্ট" }, desc: { en: "Reactive, disperse, acid and acrylic dyes; pigment emulsions.", bn: "রিয়েক্টিভ, ডিসপার্স, অ্যাসিড ও অ্যাক্রিলিক ডাই; পিগমেন্ট ইমালশন।" } },
-      { title: { en: "Textile auxiliaries", bn: "টেক্সটাইল অক্সিলিয়ারি" }, desc: { en: "Group portfolio includes pre-treatment, dyeing, printing and finishing agents.", bn: "গ্রুপের পণ্যে প্রি-ট্রিটমেন্ট, ডাইং, প্রিন্টিং ও ফিনিশিং এজেন্ট রয়েছে।" } },
-      { title: { en: "Bangladesh office", bn: "বাংলাদেশ অফিস" }, desc: { en: "Hwa Tai Bangladesh office and warehouse are in Uttara, Dhaka.", bn: "Hwa Tai বাংলাদেশের অফিস ও গুদাম ঢাকার উত্তরা এলাকায়।" } },
+      { title: { en: "Sales & business development", bn: "সেলস ও বিজনেস ডেভেলপমেন্ট" }, desc: { en: "Customer enquiries, account development, quotations and commercial follow-up.", bn: "গ্রাহকের প্রশ্ন, অ্যাকাউন্ট উন্নয়ন, কোটেশন ও বাণিজ্যিক ফলো-আপ।" } },
+      { title: { en: "Textile customers", bn: "টেক্সটাইল গ্রাহক" }, desc: { en: "Textile mills, garment manufacturers and wet-processing units across Bangladesh.", bn: "বাংলাদেশের টেক্সটাইল মিল, পোশাক প্রস্তুতকারক ও ওয়েট-প্রসেসিং ইউনিট।" } },
+      { title: { en: "Product expertise", bn: "পণ্য সম্পর্কে দক্ষতা" }, desc: { en: "Dyes and auxiliaries for pre-treatment, dyeing, printing and finishing.", bn: "প্রি-ট্রিটমেন্ট, ডাইং, প্রিন্টিং ও ফিনিশিংয়ের ডাই ও অক্সিলিয়ারি।" } },
     ],
   },
   companies: {
-    heading: { en: "Company & group context", bn: "কোম্পানি ও গ্রুপ পরিচিতি" },
+    heading: { en: "The group I work with", bn: "যে গ্রুপে আমি কাজ করি" },
     subheading: { en: "Hwa Tai Industry is part of Siam Pro Dyechem Group.", bn: "Hwa Tai Industry, Siam Pro Dyechem Group-এর অংশ।" },
     identityLabels: {
       parent: { en: "PARENT GROUP", bn: "মূল গ্রুপ" },
@@ -172,8 +175,8 @@ export const siteData: SiteData = {
       company: { en: "GROUP COMPANY", bn: "গ্রুপ প্রতিষ্ঠান" },
     },
     additionalEntities: {
-      en: "Other group entities listed on the Hwa Tai business card: Piriya Property Development Co., Ltd.; Progress Chemical Co., Ltd. (Taiwan); Siam Pro (Private) Limited (Pakistan).",
-      bn: "Hwa Tai-এর বিজনেস কার্ডে উল্লেখিত আরও গ্রুপ প্রতিষ্ঠান: Piriya Property Development Co., Ltd.; Progress Chemical Co., Ltd. (Taiwan); Siam Pro (Private) Limited (Pakistan)।",
+      en: "The group also includes Piriya Property Development Co., Ltd., Progress Chemical Co., Ltd. in Taiwan and Siam Pro (Private) Limited in Pakistan.",
+      bn: "গ্রুপের অন্যান্য প্রতিষ্ঠান হলো Piriya Property Development Co., Ltd., তাইওয়ানের Progress Chemical Co., Ltd. এবং পাকিস্তানের Siam Pro (Private) Limited।",
     },
     items: [
       {
@@ -181,8 +184,8 @@ export const siteData: SiteData = {
         name: { en: "Hwa Tai Industry Co., Ltd.", bn: "হোয়া তাই ইন্ডাস্ট্রি কো., লিমিটেড" },
         role: { en: "Colorants division · est. 1992", bn: "কালার্যান্টস বিভাগ · প্রতিষ্ঠিত ১৯৯২" },
         desc: {
-          en: "Established in 1992 and acquired by Siam Pro Dyechem Group in 2008. Its published range includes dyes and pigment emulsions.",
-          bn: "১৯৯২ সালে প্রতিষ্ঠিত; ২০০৮ সালে Siam Pro Dyechem Group-এর অধীনে আসে। প্রকাশিত পণ্য তালিকায় ডাই ও পিগমেন্ট ইমালশন রয়েছে।",
+          en: "Hwa Tai began as a dyestuff manufacturer in 1992 and joined Siam Pro Dyechem Group in 2008. Its range includes reactive, disperse, acid and acrylic dyes, plus pigment emulsions.",
+          bn: "Hwa Tai ১৯৯২ সালে ডাই প্রস্তুতকারক হিসেবে যাত্রা শুরু করে এবং ২০০৮ সালে Siam Pro Dyechem Group-এ যুক্ত হয়। এর পণ্যে রিয়েক্টিভ, ডিসপার্স, অ্যাসিড ও অ্যাক্রিলিক ডাই এবং পিগমেন্ট ইমালশন রয়েছে।",
         },
         location: { en: "Samut Prakan, Thailand", bn: "সমুত প্রাকান, থাইল্যান্ড" },
       },
@@ -191,8 +194,8 @@ export const siteData: SiteData = {
         name: { en: "Siam Pro (Thailand) Co., Ltd.", bn: "সিয়াম প্রো (থাইল্যান্ড) কো., লিমিটেড" },
         role: { en: "Textile auxiliaries · est. 1987", bn: "টেক্সটাইল অক্সিলিয়ারি · প্রতিষ্ঠিত ১৯৮৭" },
         desc: {
-          en: "The group's published portfolio covers pre-treatment, dyeing, printing, finishing and washing agents. Its Samut Sakhon plant lists 25,000 metric tons annual capacity.",
-          bn: "গ্রুপের প্রকাশিত পণ্য তালিকায় প্রি-ট্রিটমেন্ট, ডাইং, প্রিন্টিং, ফিনিশিং ও ওয়াশিং এজেন্ট রয়েছে। সমুত সাখোন প্ল্যান্টের ঘোষিত বার্ষিক উৎপাদনক্ষমতা ২৫,০০০ মেট্রিক টন।",
+          en: "Siam Pro supplies auxiliaries for pre-treatment, dyeing, printing, finishing and washing. Its Samut Sakhon plant has an annual capacity of 25,000 metric tons.",
+          bn: "Siam Pro প্রি-ট্রিটমেন্ট, ডাইং, প্রিন্টিং, ফিনিশিং ও ওয়াশিংয়ের অক্সিলিয়ারি সরবরাহ করে। সমুত সাখোন প্ল্যান্টের বার্ষিক উৎপাদনক্ষমতা ২৫,০০০ মেট্রিক টন।",
         },
         location: { en: "Samut Sakhon, Thailand", bn: "সমুত সাখোন, থাইল্যান্ড" },
       },
@@ -201,18 +204,22 @@ export const siteData: SiteData = {
         name: { en: "Siam Takamatsu Chemical Co., Ltd.", bn: "সিয়াম তাকামাতসু কেমিক্যাল কো., লিমিটেড" },
         role: { en: "Joint venture · est. 2002", bn: "যৌথ উদ্যোগ · প্রতিষ্ঠিত ২০০২" },
         desc: {
-          en: "The group describes its portfolio as all-in-one detergents, dyeing auxiliaries and functional finishes.",
-          bn: "গ্রুপের তথ্য অনুযায়ী, এর পণ্যের মধ্যে অল-ইন-ওয়ান ডিটারজেন্ট, ডাইং অক্সিলিয়ারি ও ফাংশনাল ফিনিশ রয়েছে।",
+          en: "Siam Takamatsu supplies all-in-one detergents, dyeing auxiliaries and functional finishes.",
+          bn: "Siam Takamatsu অল-ইন-ওয়ান ডিটারজেন্ট, ডাইং অক্সিলিয়ারি ও ফাংশনাল ফিনিশ সরবরাহ করে।",
         },
         location: { en: "Thailand", bn: "থাইল্যান্ড" },
       },
       {
-        logo: "/images/logo/protex-logo.png",
+        logo: "/images/logo/protex-mark.png",
+        logoWordmark: {
+          primary: { en: "PROTEX", bn: "প্রোটেক্স" },
+          secondary: { en: "CHEMICALS", bn: "কেমিক্যালস" },
+        },
         name: { en: "Protex Chemicals Co., Ltd.", bn: "প্রোটেক্স কেমিক্যালস কো., লিমিটেড" },
         role: { en: "Basic chemicals · est. 1991", bn: "বেসিক কেমিক্যালস · প্রতিষ্ঠিত ১৯৯১" },
         desc: {
-          en: "The group says Protex focuses on imported basic chemicals and local supply for industrial customers in Thailand.",
-          bn: "গ্রুপের তথ্য অনুযায়ী, Protex আমদানি করা বেসিক কেমিক্যালস এবং থাইল্যান্ডের শিল্পগ্রাহকদের স্থানীয় সরবরাহ নিয়ে কাজ করে।",
+          en: "Protex imports basic chemicals to complement Siam Pro’s product range and supplies industrial customers in Thailand.",
+          bn: "Protex Siam Pro-এর পণ্য তালিকা পূরণে বেসিক কেমিক্যালস আমদানি করে এবং থাইল্যান্ডের শিল্পগ্রাহকদের সরবরাহ করে।",
         },
         location: { en: "Thailand", bn: "থাইল্যান্ড" },
       },
@@ -221,16 +228,16 @@ export const siteData: SiteData = {
         name: { en: "Hwa Tai Industry Bangladesh", bn: "হোয়া তাই ইন্ডাস্ট্রি বাংলাদেশ" },
         role: { en: "Bangladesh office · since 2009", bn: "বাংলাদেশ অফিস · ২০০৯ সাল থেকে" },
         desc: {
-          en: "The group identifies an office and warehouse in Uttara, with sales and technical staff serving Bangladesh customers.",
-          bn: "গ্রুপের তথ্য অনুযায়ী, উত্তরা এলাকায় অফিস ও গুদাম রয়েছে; সেখানকার সেলস ও টেকনিক্যাল টিম বাংলাদেশি গ্রাহকদের সেবা দেয়।",
+          en: "Hwa Tai Bangladesh has an office and warehouse in Uttara, Dhaka. Its local sales and technical teams support customers across Bangladesh.",
+          bn: "Hwa Tai Bangladesh-এর অফিস ও গুদাম ঢাকার উত্তরা এলাকায়। স্থানীয় সেলস ও টেকনিক্যাল টিম সারা বাংলাদেশের গ্রাহকদের সহায়তা করে।",
         },
         location: { en: "Uttara, Dhaka", bn: "উত্তরা, ঢাকা" },
       },
     ],
   },
   products: {
-    heading: { en: "Group portfolio", bn: "গ্রুপের পণ্য তালিকা" },
-    subheading: { en: "Published ranges across textile colour and processing.", bn: "টেক্সটাইল রং ও প্রসেসিংয়ের প্রকাশিত পণ্যসমূহ।" },
+    heading: { en: "Products I work with", bn: "যেসব পণ্য নিয়ে কাজ করি" },
+    subheading: { en: "Dyes and chemicals used throughout textile processing.", bn: "টেক্সটাইল প্রসেসিংয়ের প্রতিটি ধাপে ব্যবহৃত ডাই ও কেমিক্যালস।" },
     groups: [
       {
         title: { en: "Dyes & pigments", bn: "ডাই ও পিগমেন্ট" },
@@ -272,46 +279,46 @@ export const siteData: SiteData = {
     ],
   },
   services: {
-    heading: { en: "Technical Services", bn: "টেকনিক্যাল সেবা" },
-    subheading: { en: "Support before, during and after production.", bn: "প্রোডাকশনের আগে, সময়ে ও পরে সহায়তা।" },
+    heading: { en: "How I support customers", bn: "যেভাবে গ্রাহকদের সহায়তা করি" },
+    subheading: { en: "From product enquiries to technical coordination on the factory floor.", bn: "পণ্যের খোঁজ থেকে ফ্যাক্টরিতে টেকনিক্যাল সমন্বয় পর্যন্ত।" },
     items: [
       {
-        title: { en: "On-Site Service", bn: "অন-সাইট সেবা" },
+        title: { en: "Sales & Product Guidance", bn: "সেলস ও পণ্য পরামর্শ" },
         code: "01",
         desc: {
-          en: "Factory-level technical support for process trials, shade evaluation and production troubleshooting.",
-          bn: "প্রক্রিয়া ট্রায়াল, শেড মূল্যায়ন ও উৎপাদন সমস্যার সমাধানে ফ্যাক্টরি-ভিত্তিক টেকনিক্যাল সহায়তা।",
+          en: "I help customers identify suitable dyes and auxiliaries, then keep enquiries, quotations and follow-up moving.",
+          bn: "গ্রাহকের প্রয়োজন অনুযায়ী ডাই ও অক্সিলিয়ারি বেছে নিতে সহায়তা করি এবং প্রশ্ন, কোটেশন ও ফলো-আপ এগিয়ে নিই।",
         },
         points: [
-          { en: "Lab-to-bulk matching", bn: "ল্যাব-টু-বাল্ক ম্যাচিং" },
-          { en: "Dyeing & printing trials", bn: "ডাইং ও প্রিন্টিং ট্রায়াল" },
-          { en: "Process troubleshooting", bn: "প্রসেস ট্রাবলশুটিং" },
+          { en: "Customer and product enquiries", bn: "গ্রাহক ও পণ্যসংক্রান্ত প্রশ্ন" },
+          { en: "Commercial follow-up", bn: "বাণিজ্যিক ফলো-আপ" },
+          { en: "Account development", bn: "অ্যাকাউন্ট উন্নয়ন" },
         ],
       },
       {
-        title: { en: "In-House Laboratory", bn: "ইন-হাউস ল্যাব" },
+        title: { en: "Application Coordination", bn: "অ্যাপ্লিকেশন সমন্বয়" },
         code: "02",
         desc: {
-          en: "Application work for quality, compatibility and reproducibility of textile chemicals and dyes.",
-          bn: "টেক্সটাইল কেমিক্যালস ও ডাইয়ের গুণগত মান, সামঞ্জস্যতা ও পুনরুৎপাদনযোগ্যতার জন্য অ্যাপ্লিকেশন সাপোর্ট।",
+          en: "I connect customers with technical colleagues for trials, shade evaluation and production troubleshooting.",
+          bn: "ট্রায়াল, শেড মূল্যায়ন ও উৎপাদন সমস্যার সমাধানে গ্রাহকদের টেকনিক্যাল সহকর্মীদের সঙ্গে যুক্ত করি।",
         },
         points: [
-          { en: "Fastness evaluation", bn: "ফাস্টনেস মূল্যায়ন" },
-          { en: "Product compatibility", bn: "পণ্য সামঞ্জস্যতা" },
-          { en: "Shade & recipe study", bn: "শেড ও রেসিপি স্টাডি" },
+          { en: "Dyeing and printing trials", bn: "ডাইং ও প্রিন্টিং ট্রায়াল" },
+          { en: "Lab-to-bulk matching", bn: "ল্যাব-টু-বাল্ক ম্যাচিং" },
+          { en: "Technical team coordination", bn: "টেকনিক্যাল টিমের সঙ্গে সমন্বয়" },
         ],
       },
       {
-        title: { en: "Online Support", bn: "অনলাইন সহায়তা" },
+        title: { en: "Customer Follow-up", bn: "গ্রাহক ফলো-আপ" },
         code: "03",
         desc: {
-          en: "Responsive remote support for enquiries, documentation and repeatable customer service.",
-          bn: "প্রশ্ন, ডকুমেন্টেশন ও নির্ভরযোগ্য কাস্টমার সেবার জন্য দ্রুত রিমোট সাপোর্ট।",
+          en: "I stay close to customers through product updates, documentation and after-sales communication.",
+          bn: "পণ্যের আপডেট, ডকুমেন্টেশন ও বিক্রয়-পরবর্তী যোগাযোগের মাধ্যমে গ্রাহকদের পাশে থাকি।",
         },
         points: [
-          { en: "Technical discussion", bn: "টেকনিক্যাল আলোচনা" },
           { en: "Product information", bn: "পণ্যের তথ্য" },
           { en: "Documentation support", bn: "ডকুমেন্টেশন সহায়তা" },
+          { en: "After-sales communication", bn: "বিক্রয়-পরবর্তী যোগাযোগ" },
         ],
       },
     ],
@@ -334,19 +341,23 @@ export const siteData: SiteData = {
     offices: [
       {
         title: { en: "Bangladesh Office", bn: "বাংলাদেশ অফিস" },
+        region: { en: "Uttara · Dhaka", bn: "উত্তরা · ঢাকা" },
         lines: [
-          { en: "Rahman Garden, House 3 (2nd floor)", bn: "রহমান গার্ডেন, বাড়ি ৩ (২য় তলা)" },
+          { en: "Rahman Garden, House 3 (2nd Floor)", bn: "রহমান গার্ডেন, বাড়ি ৩ (২য় তলা)" },
           { en: "Road 7, Sector 4, Uttara", bn: "রোড ৭, সেক্টর ৪, উত্তরা" },
           { en: "Dhaka 1230, Bangladesh", bn: "ঢাকা ১২৩০, বাংলাদেশ" },
         ],
+        mapQuery: "Rahman Garden, House 3, Road 7, Sector 4, Uttara, Dhaka 1230, Bangladesh",
       },
       {
-        title: { en: "Thailand HQ / Factory", bn: "থাইল্যান্ড প্রধান কার্যালয় / কারখানা" },
+        title: { en: "Hwa Tai Industry Factory", bn: "Hwa Tai Industry কারখানা" },
+        region: { en: "Bangpoo · Samut Prakan", bn: "ব্যাংপু · সমুত প্রাকান" },
         lines: [
-          { en: "3056 Moo 9, Soi Santikam", bn: "৩০৫৬ মোও ৯, সোই সান্তিকাম" },
-          { en: "Sukhumvit 109 Road, North Samrong", bn: "সুখুমভিট ১০৯ রোড, নর্থ সামরং" },
-          { en: "Samut Prakan 10270, Thailand", bn: "সমুত প্রাকান ১০২৭০, থাইল্যান্ড" },
+          { en: "582 Moo 4, Bangpoo Industrial Estate", bn: "৫৮২ মোও ৪, ব্যাংপু ইন্ডাস্ট্রিয়াল এস্টেট" },
+          { en: "Soi 13B, Sukhumvit Road, Praksa", bn: "সোই ১৩বি, সুখুমভিট রোড, প্রাকসা" },
+          { en: "Samut Prakan 10280, Thailand", bn: "সমুত প্রাকান ১০২৮০, থাইল্যান্ড" },
         ],
+        mapQuery: "Hwa Tai Industry Co., Ltd., 582 Moo 4, Bangpoo Industrial Estate, Soi 13B, Sukhumvit Road, Praksa, Samut Prakan 10280, Thailand",
       },
     ],
     phoneLabel: { en: "Cell", bn: "সেল" },
