@@ -1431,12 +1431,14 @@ a.contact-link:hover > svg {
 }
 
 .social-section {
-  background: var(--paper-deep);
+  background:
+    radial-gradient(ellipse at 82% 52%, var(--accent-wash), transparent 38%),
+    var(--paper-deep);
 }
 
 .social-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: center;
   gap: clamp(35px, 6vw, 82px);
 }
@@ -1455,72 +1457,109 @@ a.contact-link:hover > svg {
 
 .social-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 
 .social-link {
+  position: relative;
   min-width: 0;
-  min-height: 90px;
+  min-height: 128px;
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 15px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--surface-raised);
+  gap: 17px;
+  padding: 20px 22px;
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  background: linear-gradient(120deg, var(--accent-wash), var(--surface-raised) 62%);
+  box-shadow: 0 12px 30px rgb(13 25 36 / 5%);
   transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
 }
 
 .social-link:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: var(--accent-border-hover);
-  box-shadow: 0 12px 24px rgb(0 0 0 / 10%);
+  box-shadow: 0 16px 36px rgb(0 0 0 / 11%);
 }
 
 .social-link-mark {
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--accent-border);
-  border-radius: 11px;
-  background: var(--accent-wash);
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 750;
-  letter-spacing: -0.04em;
+  border: 1px solid rgb(255 255 255 / 17%);
+  border-radius: 16px;
+  background: #168a53;
+  color: #fff;
+}
+
+.social-link-mark svg {
+  width: 28px;
+  height: 28px;
 }
 
 .social-link-copy {
   min-width: 0;
   display: grid;
-  gap: 4px;
+  gap: 5px;
 }
 
 .social-link-copy small {
-  color: var(--soft-text);
-  font-size: 12px;
+  color: var(--accent-deep);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
 }
 
 .social-link-copy strong {
   color: var(--foreground);
-  font-size: 14px;
-  font-weight: 650;
+  font-size: 20px;
+  font-weight: 680;
+  letter-spacing: -0.035em;
 }
 
-.social-link > svg {
-  width: 17px;
-  height: 17px;
-  flex: 0 0 17px;
+.social-link-copy > span {
+  color: var(--body-text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.social-link-action {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   margin-left: auto;
+  padding: 0 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--surface-raised);
   color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.social-link:hover .social-link-action {
+  border-color: var(--accent-border-hover);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.social-link-action svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  color: currentColor;
   transition: transform 180ms ease;
 }
 
-.social-link:hover > svg {
-  transform: translate(2px, -2px);
+.social-link:hover .social-link-action svg {
+  transform: translateX(2px);
 }
 
 .footer-brand {
@@ -2198,6 +2237,31 @@ a.contact-link:hover > svg {
 @media (max-width: 520px) {
   .header-inner {
     width: calc(100% - 32px);
+  }
+
+  .social-link {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px;
+    padding: 17px;
+  }
+
+  .social-link-mark {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+    border-radius: 14px;
+  }
+
+  .social-link-copy strong {
+    font-size: 18px;
+  }
+
+  .social-link-action {
+    grid-column: 2;
+    justify-self: start;
+    margin: 3px 0 0;
   }
 
   .brand-logo-frame {
