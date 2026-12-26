@@ -8,7 +8,7 @@ const d = siteData;
 
 function T({ text, lang }: { text: LocalizedText; lang: Lang }) {
   return <>{text[lang]}</>;
-}-
+}
 
 function ArrowIcon() {
   return (
@@ -44,14 +44,45 @@ function MailIcon() {
   );
 }
 
+function BrandMonogram({ size = 44 }: { size?: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className="brand-monogram-svg"
+      width={size}
+      height={size}
+      viewBox="0 0 48 48"
+      fill="none"
+    >
+      <rect
+        x="1.5"
+        y="1.5"
+        width="45"
+        height="45"
+        rx="11"
+        fill="var(--surface-raised)"
+        stroke="var(--accent-border-hover)"
+        strokeWidth="1.5"
+      />
+      <rect x="2" y="2" width="44" height="44" rx="10.5" fill="var(--accent-wash)" />
+      <path
+        d="M10.1 34V14.5H18.8C22.5 14.5 24.9 16.6 24.9 19.9C24.9 22.8 23.1 24.7 20.2 25.2L25.5 34H21.3L16.5 25.5H13.7V34H10.1ZM13.7 22.5H18.4C20.3 22.5 21.3 21.6 21.3 20C21.3 18.4 20.3 17.5 18.4 17.5H13.7V22.5Z"
+        fill="var(--foreground)"
+      />
+      <rect x="28.8" y="14.5" width="3.7" height="19.5" rx="0.6" fill="var(--accent)" />
+      <circle cx="35.8" cy="32" r="2.1" fill="var(--accent-deep)" />
+    </svg>
+  );
+}
+
 function EmployerBadge({ size = "sm" }: { size?: "sm" | "md" | "icon" }) {
   return (
     <span className={`employer-logo-frame employer-logo-${size}`}>
       <Image
         src={d.employer.logo}
         alt={d.employer.name.en}
-        width={132}
-        height={150}
+        width={72}
+        height={96}
         className="employer-logo-img"
       />
     </span>
@@ -111,8 +142,7 @@ export default function SiteContent() {
         <div className="header-inner">
           <SectionLink className="brand" target="top" aria-label={`${d.branding.fullName[lang]} home`}>
             <span className="brand-monogram" aria-hidden="true">
-              {d.branding.monogram}
-              <span>.</span>
+              <BrandMonogram size={44} />
             </span>
             <span className="brand-text">
               <strong><T text={d.branding.fullName} lang={lang} /></strong>
@@ -497,7 +527,7 @@ export default function SiteContent() {
 
       <footer className="site-footer">
         <SectionLink className="footer-brand footer-monogram" target="top" aria-label={`${d.branding.fullName[lang]}, back to top`}>
-          <span>{d.branding.monogram}<em>.</em></span>
+          <BrandMonogram size={44} />
         </SectionLink>
         <div className="footer-copy">
           <p><T text={d.footer.tagline} lang={lang} /></p>

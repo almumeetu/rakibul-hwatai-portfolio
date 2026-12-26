@@ -145,7 +145,7 @@ export const siteData: SiteData = {
     fullName: { en: "Md. Rakibul Islam", bn: "মোঃ রাকিবুল ইসলাম" },
   },
   employer: {
-    logo: "/images/logo/hwa-tai-logo.png",
+    logo: "/images/logo/hwa-tai-mark.svg",
     name: { en: "Hwa Tai Industry", bn: "হোয়া তাই ইন্ডাস্ট্রি" },
     label: { en: "Current Employer", bn: "বর্তমান প্রতিষ্ঠান" },
     badgePrefix: { en: "Employee at", bn: "কর্মরত প্রতিষ্ঠান:" },

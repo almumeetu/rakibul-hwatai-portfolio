@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 2 72 96" fill="none" role="img" aria-label="Hwa Tai Industry logo">
+  <!-- Upper green geometric H-chevron ribbon -->
+  <path
+    fill="#3aaa35"
+    d="M21.5 8.5H39.5V27.24L34.5 30.07V13.5H26.5V40.8L50 27.5L73.5 40.8V13.5H65.5V30.07L60.5 27.24V8.5H78.5V49.83L50 33.7L21.5 49.83Z"
+  />
+  <!-- Lower royal navy geometric H-chevron ribbon -->
+  <path
+    fill="#273583"
+    d="M21.5 57.63L50 41.5L78.5 57.63V91.5H60.5V59.84L65.5 62.67V86.5H73.5V61L50 47.7L26.5 61V86.5H34.5V62.67L39.5 59.84V91.5H21.5Z"
+  />
+</svg>

@@ -194,24 +194,20 @@ a:focus-visible {
   flex: 0 0 44px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--accent-border-hover);
-  border-radius: var(--radius-control);
-  background: var(--accent-wash);
-  color: var(--foreground);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+  border-radius: 11px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-.brand-monogram span {
-  color: var(--accent);
+.brand-monogram-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .brand:hover .brand-monogram {
   transform: translateY(-1px);
-  border-color: var(--accent);
-  background: var(--surface-hover);
+  box-shadow: 0 9px 22px rgb(0 0 0 / 18%);
 }
 
 .brand-text {
@@ -411,34 +407,37 @@ a:focus-visible {
   display: inline-grid;
   place-items: center;
   overflow: hidden;
-  border: 1px solid rgb(58 170 53 / 45%);
-  background: #3aaa35;
+  border: 1px solid rgb(39 53 131 / 16%);
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(15 23 42 / 8%);
 }
 
 .employer-logo-img {
   display: block;
   width: 100%;
   height: 100%;
-  padding: 1px;
   object-fit: contain;
 }
 
 .employer-logo-sm {
-  width: 24px;
-  height: 27px;
-  border-radius: 5px;
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 6px;
 }
 
 .employer-logo-md {
-  width: 48px;
+  width: 54px;
   height: 54px;
-  border-radius: var(--radius-control);
-  box-shadow: 0 6px 16px rgb(0 0 0 / 16%);
+  padding: 7px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 14%);
 }
 
 .employer-logo-icon {
-  width: 34px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
+  padding: 5px;
   border-radius: var(--radius-control);
 }
 
@@ -2065,25 +2064,14 @@ a.contact-link:hover > svg {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  overflow: hidden;
-  border: 1px solid var(--accent-border-hover);
-  border-radius: var(--radius-control);
-  background: var(--accent-wash);
-  color: var(--foreground);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  transition: transform 180ms ease, border-color 180ms ease;
-}
-
-.footer-monogram em {
-  color: var(--accent);
-  font-style: normal;
+  border-radius: 11px;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 12%);
+  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
 .footer-brand:hover {
   transform: translateY(-1px);
-  border-color: var(--accent);
+  box-shadow: 0 9px 20px rgb(0 0 0 / 18%);
 }
 
 .footer-copy {
