@@ -8,7 +8,7 @@ const d = siteData;
 
 function T({ text, lang }: { text: LocalizedText; lang: Lang }) {
   return <>{text[lang]}</>;
-}
+}-
 
 function ArrowIcon() {
   return (
@@ -44,11 +44,25 @@ function MailIcon() {
   );
 }
 
-function GlobeIcon() {
+function EmployerBadge({ size = "sm" }: { size?: "sm" | "md" | "icon" }) {
+  return (
+    <span className={`employer-logo-frame employer-logo-${size}`}>
+      <Image
+        src={d.employer.logo}
+        alt={d.employer.name.en}
+        width={132}
+        height={150}
+        className="employer-logo-img"
+      />
+    </span>
+  );
+}
+
+function ClockIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M2 12h20m-10-10a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M12 7v5l3.5 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -72,18 +86,11 @@ function SectionLink({
 
 const navigation = [
   { id: "about", text: d.nav.about },
-  { id: "companies", text: d.nav.companies },
+  { id: "focus", text: d.nav.expertise },
   { id: "products", text: d.nav.products },
   { id: "services", text: d.nav.services },
   { id: "certifications", text: d.nav.certifications },
   { id: "contact", text: d.nav.contact },
-];
-
-const groupCountries = [
-  { name: "THAILAND", flag: "🇹🇭" },
-  { name: "BANGLADESH", flag: "🇧🇩" },
-  { name: "TAIWAN", flag: "🇹🇼" },
-  { name: "PAKISTAN", flag: "🇵🇰" },
 ];
 
 const socialLinks = [
@@ -102,15 +109,14 @@ export default function SiteContent() {
     <div className="portfolio" lang={lang}>
       <header className="site-header">
         <div className="header-inner">
-          <SectionLink className="brand" target="top" aria-label={`${d.branding.monogramSub} home`}>
-            <span className="brand-logo-frame">
-              <Image
-                className="brand-logo"
-                src="/images/logo/spdg.jpg"
-                alt=""
-                width={474}
-                height={474}
-              />
+          <SectionLink className="brand" target="top" aria-label={`${d.branding.fullName[lang]} home`}>
+            <span className="brand-monogram" aria-hidden="true">
+              {d.branding.monogram}
+              <span>.</span>
+            </span>
+            <span className="brand-text">
+              <strong><T text={d.branding.fullName} lang={lang} /></strong>
+              <small>Sales &amp; Business Dev</small>
             </span>
           </SectionLink>
 
@@ -135,8 +141,20 @@ export default function SiteContent() {
           <div className="hero-orbit hero-orbit-two" />
           <div className="hero-grid">
             <div className="hero-copy">
-              <h1 className="hero-title"><T text={d.hero.name} lang={lang} /><span className="name-period">.</span></h1>
+              <h1 className="hero-title">
+                <T text={d.hero.name} lang={lang} />
+                <span className="name-period">.</span>
+              </h1>
               <p className="hero-role"><T text={d.hero.role} lang={lang} /></p>
+              <div className="hero-employer-badge">
+                <EmployerBadge size="sm" />
+                <span>
+                  <small><T text={d.employer.badgePrefix} lang={lang} /></small>{" "}
+                  <strong><T text={d.employer.name} lang={lang} /></strong>
+                  <span className="hero-employer-sep" aria-hidden="true">·</span>
+                  <span><T text={d.employer.location} lang={lang} /></span>
+                </span>
+              </div>
               <p className="hero-tagline"><T text={d.hero.tagline} lang={lang} /></p>
               <p className="hero-intro"><T text={d.hero.intro} lang={lang} /></p>
               <div className="hero-actions">
@@ -156,16 +174,15 @@ export default function SiteContent() {
 
             <div className="hero-portrait-wrap">
               <div className="portrait-halo" />
-              <div className="hero-card-frame">
+              <div className="hero-card-frame hero-portrait-frame">
                 <Image
-                  src="/images/img/hero-business-card.webp"
-                  alt="SPDG and Hwa Tai Industry business card mockup"
-                  width={1080}
-                  height={720}
-                  className="hero-card-image"
+                  src="/images/img/rakib.jpeg"
+                  alt="Md. Rakibul Islam working at his desk"
+                  width={864}
+                  height={1152}
+                  className="hero-card-image hero-portrait-image"
                   preload
                   fetchPriority="high"
-                  unoptimized
                 />
               </div>
               <div className="portrait-note">
@@ -175,7 +192,7 @@ export default function SiteContent() {
                   <small><T text={d.hero.portraitNoteText} lang={lang} /></small>
                 </span>
               </div>
-              <span className="portrait-index">HWA TAI · SPDG</span>
+              <span className="portrait-index">{d.hero.portraitIndex}</span>
             </div>
           </div>
 
@@ -203,13 +220,14 @@ export default function SiteContent() {
               {d.about.paragraphs.map((paragraph, index) => (
                 <p key={index}><T text={paragraph} lang={lang} /></p>
               ))}
-              <Image
-                className="about-portrait"
-                src="/images/img/rakib.jpeg"
-                alt="Md. Rakibul Islam working in his office"
-                width={864}
-                height={1152}
-              />
+              <dl className="profile-facts">
+                {d.about.profileFacts.map((fact) => (
+                  <div className="profile-fact" key={fact.label.en}>
+                    <dt><T text={fact.label} lang={lang} /></dt>
+                    <dd><T text={fact.value} lang={lang} /></dd>
+                  </div>
+                ))}
+              </dl>
               <SectionLink target="contact" className="text-link">
                 <T text={d.hero.ctaSecondary} lang={lang} />
                 <ArrowIcon />
@@ -230,84 +248,62 @@ export default function SiteContent() {
           </div>
         </section>
 
-        <section id="companies" className="content-section group-section">
+        <section id="focus" className="content-section group-section">
           <div className="section-heading section-heading-row">
             <div>
-              <p className="section-kicker"><T text={d.companies.heading} lang={lang} /></p>
-              <h2><T text={d.companies.subheading} lang={lang} /></h2>
+              <p className="section-kicker"><T text={d.expertise.heading} lang={lang} /></p>
+              <h2><T text={d.expertise.subheading} lang={lang} /></h2>
             </div>
-            <ul className="section-aside" aria-label="Group countries">
-              {groupCountries.map((country) => (
-                <li className="section-country-chip" key={country.name}>
-                  <span className="section-country-flag" aria-hidden="true">{country.flag}</span>
-                  <span>{country.name}</span>
+            <ul className="section-aside" aria-label="Core textile segments">
+              {d.expertise.tags.map((tag) => (
+                <li className="section-country-chip section-focus-chip" key={tag}>
+                  <span className="focus-chip-dot" aria-hidden="true" />
+                  <span>{tag}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="group-identity" aria-label={d.companies.subheading[lang]}>
-            <div className="group-identity-brand">
-              <span className="group-identity-label"><T text={d.companies.identityLabels.parent} lang={lang} /></span>
-              <div className="group-identity-logo-frame">
-                <Image
-                  className="group-identity-logo group-identity-logo-parent"
-                  src="/images/logo/siampro-logo.png"
-                  alt="Siam Pro Dyechem Group"
-                  width={273}
-                  height={65}
-                />
-              </div>
+
+          <div className="group-identity role-snapshot" aria-label="Career and focus overview">
+            <div className="role-snapshot-block">
+              <span className="group-identity-label"><T text={d.expertise.snapshot.leftLabel} lang={lang} /></span>
+              <strong><T text={d.expertise.snapshot.leftValue} lang={lang} /></strong>
+              <small><T text={d.expertise.snapshot.leftMeta} lang={lang} /></small>
             </div>
-            <div className="group-identity-connector" aria-hidden="true">
+            <div className="group-identity-connector role-snapshot-connector" aria-hidden="true">
               <span className="group-identity-line" />
-              <span className="group-identity-relationship"><T text={d.companies.identityLabels.relationship} lang={lang} /></span>
+              <span className="group-identity-relationship"><T text={d.expertise.snapshot.connector} lang={lang} /></span>
               <span className="group-identity-line" />
             </div>
-            <div className="group-identity-brand">
-              <span className="group-identity-label"><T text={d.companies.identityLabels.company} lang={lang} /></span>
-              <div className="group-identity-logo-frame">
-                <Image
-                  className="group-identity-logo group-identity-logo-company"
-                  src="/images/logo/hwa-tai-logo.png"
-                  alt="Hwa Tai Industry"
-                  width={132}
-                  height={150}
-                />
+            <div className="role-snapshot-block role-snapshot-employer">
+              <span className="group-identity-label"><T text={d.expertise.snapshot.rightLabel} lang={lang} /></span>
+              <div className="role-employer-row">
+                <EmployerBadge size="md" />
+                <div className="role-employer-copy">
+                  <strong><T text={d.expertise.snapshot.rightValue} lang={lang} /></strong>
+                  <small><T text={d.expertise.snapshot.rightMeta} lang={lang} /></small>
+                </div>
               </div>
             </div>
           </div>
+
           <div className="company-grid">
-            {d.companies.items.map((company, index) => (
-              <article className="company-card" key={index}>
+            {d.expertise.items.map((item, index) => (
+              <article className="company-card focus-card" key={item.title.en}>
                 <div className="company-card-top">
                   <span className="company-number">0{index + 1}</span>
-                  <span className="company-location"><PinIcon /><T text={company.location} lang={lang} /></span>
-                </div>
-                <div className={`company-card-logo${company.logoWordmark ? " company-card-logo-with-wordmark" : ""}`} aria-hidden="true">
-                  <Image
-                    className="company-card-logo-image"
-                    src={company.logo}
-                    alt=""
-                    width={273}
-                    height={150}
-                  />
-                  {company.logoWordmark && (
-                    <span className="company-card-logo-wordmark">
-                      <strong><T text={company.logoWordmark.primary} lang={lang} /></strong>
-                      <small><T text={company.logoWordmark.secondary} lang={lang} /></small>
-                    </span>
-                  )}
+                  <span className="focus-card-tag">{item.tag}</span>
                 </div>
                 <div className="company-card-body">
-                  <span className="company-role"><T text={company.role} lang={lang} /></span>
-                  <h3><T text={company.name} lang={lang} /></h3>
-                  <p><T text={company.desc} lang={lang} /></p>
+                  <span className="company-role"><T text={item.role} lang={lang} /></span>
+                  <h3><T text={item.title} lang={lang} /></h3>
+                  <p><T text={item.desc} lang={lang} /></p>
                 </div>
                 <span className="company-card-rule" />
               </article>
             ))}
           </div>
-          <p className="group-note"><T text={d.companies.additionalEntities} lang={lang} /></p>
+          <p className="group-note"><T text={d.expertise.note} lang={lang} /></p>
         </section>
 
         <section id="products" className="content-section products-section">
@@ -385,79 +381,87 @@ export default function SiteContent() {
           </div>
           <div className="contact-details">
             <div className="office-grid">
-              {d.contact.offices.map((office, index) => (
-                <article className="office-card" key={index}>
-                  <div className="office-card-heading">
-                    <span className="contact-icon"><PinIcon /></span>
-                    <span className="office-region"><T text={office.region} lang={lang} /></span>
+              <article className="office-card">
+                <div className="office-card-heading">
+                  <span className="contact-icon"><PinIcon /></span>
+                  <span className="office-region"><T text={d.contact.baseCard.region} lang={lang} /></span>
+                </div>
+                <h3><T text={d.contact.baseCard.title} lang={lang} /></h3>
+                <address>
+                  {d.contact.baseCard.lines.map((line, lineIndex) => (
+                    <span key={lineIndex}><T text={line} lang={lang} /></span>
+                  ))}
+                </address>
+                <div className="office-map-frame">
+                  <iframe
+                    title={`${d.contact.baseCard.title[lang]} location map`}
+                    src={`https://maps.google.com/maps?q=${encodeURIComponent(d.contact.baseCard.mapQuery)}&z=14&output=embed`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                </div>
+                <a
+                  className="office-map-link"
+                  aria-label="Open Uttara, Dhaka in Google Maps"
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.contact.baseCard.mapQuery)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Open in Google Maps</span>
+                  <ArrowIcon />
+                </a>
+              </article>
+
+              <article className="office-card enquiry-card">
+                <div className="office-card-heading">
+                  <span className="contact-icon"><ClockIcon /></span>
+                  <span className="office-region"><T text={d.contact.enquiryCard.region} lang={lang} /></span>
+                </div>
+                <h3><T text={d.contact.enquiryCard.title} lang={lang} /></h3>
+                <p className="enquiry-card-desc"><T text={d.contact.enquiryCard.desc} lang={lang} /></p>
+                <div className="enquiry-meta">
+                  <div>
+                    <small>Working Hours</small>
+                    <strong><T text={d.contact.enquiryCard.availability} lang={lang} /></strong>
                   </div>
-                  <h3><T text={office.title} lang={lang} /></h3>
-                  <address>
-                    {office.lines.map((line, lineIndex) => (
-                      <span key={lineIndex}><T text={line} lang={lang} /></span>
-                    ))}
-                  </address>
-                  <div className="office-map-frame">
-                    <iframe
-                      title={`${office.title[lang]} location map`}
-                      src={`https://maps.google.com/maps?q=${encodeURIComponent(office.mapQuery)}&z=15&output=embed`}
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      allowFullScreen
-                    />
+                  <div>
+                    <small>Preferred Channels</small>
+                    <strong><T text={d.contact.enquiryCard.responseNote} lang={lang} /></strong>
                   </div>
-                  <a
-                    className="office-map-link"
-                    aria-label={`Open ${office.title[lang]} in Google Maps`}
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.mapQuery)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>Open in Google Maps</span>
-                    <ArrowIcon />
-                  </a>
-                </article>
-              ))}
+                </div>
+                <p className="enquiry-note"><T text={d.contact.enquiryCard.note} lang={lang} /></p>
+              </article>
             </div>
+
             <div className="contact-link-grid">
               <a className="contact-link" href={`tel:${d.contact.mobile.replace(/[^\d+]/g, "")}`}>
                 <span className="contact-icon"><PhoneIcon /></span>
                 <span><small><T text={d.contact.mobileLabel} lang={lang} /></small><strong>{d.contact.mobile}</strong></span>
                 <ArrowIcon />
               </a>
-              {d.contact.phone !== d.contact.mobile && (
-                <a className="contact-link" href={`tel:${d.contact.phone.replace(/[^\d+]/g, "")}`}>
-                  <span className="contact-icon"><PhoneIcon /></span>
-                  <span><small><T text={d.contact.phoneLabel} lang={lang} /></small><strong>{d.contact.phone}</strong></span>
-                  <ArrowIcon />
-                </a>
-              )}
-              {d.contact.fax && (
-                <div className="contact-link">
-                  <span className="contact-icon"><PhoneIcon /></span>
-                  <span><small><T text={d.contact.faxLabel} lang={lang} /></small><strong>{d.contact.fax}</strong></span>
-                </div>
-              )}
               <a className="contact-link" href={`mailto:${d.contact.email}`}>
                 <span className="contact-icon"><MailIcon /></span>
                 <span><small><T text={d.contact.emailLabel} lang={lang} /></small><strong>{d.contact.email}</strong></span>
                 <ArrowIcon />
               </a>
-              {d.contact.websites.map((website) => (
-                <a className="contact-link" href={`https://${website}`} target="_blank" rel="noreferrer" key={website}>
-                  <span className="contact-icon"><GlobeIcon /></span>
-                  <span><small><T text={d.contact.webLabel} lang={lang} /></small><strong>{website}</strong></span>
-                  <ArrowIcon />
-                </a>
-              ))}
+              <div className="contact-link">
+                <span className="contact-icon"><PinIcon /></span>
+                <span><small><T text={d.contact.locationLabel} lang={lang} /></small><strong><T text={d.contact.locationValue} lang={lang} /></strong></span>
+              </div>
+              <div className="contact-link">
+                <EmployerBadge size="icon" />
+                <span><small><T text={d.contact.affiliationLabel} lang={lang} /></small><strong><T text={d.contact.affiliationValue} lang={lang} /></strong></span>
+              </div>
             </div>
           </div>
         </section>
+
         <section className="content-section social-section" aria-labelledby="social-title">
           <div className="social-layout">
             <div className="social-intro">
               <h2 id="social-title">Connect with Rakib</h2>
-              <p>Get textile product updates or send Rakib a business enquiry directly on WhatsApp.</p>
+              <p>Reach out directly on WhatsApp for textile chemical enquiries, scheduling, or follow-ups.</p>
             </div>
             <div className="social-links">
               {socialLinks.map((social) => (
@@ -492,13 +496,8 @@ export default function SiteContent() {
       </main>
 
       <footer className="site-footer">
-        <SectionLink className="footer-brand" target="top" aria-label="Hwa Tai Industry, back to top">
-          <Image
-            src="/images/logo/hwa-tai-logo.png"
-            alt="Hwa Tai Industry"
-            width={132}
-            height={150}
-          />
+        <SectionLink className="footer-brand footer-monogram" target="top" aria-label={`${d.branding.fullName[lang]}, back to top`}>
+          <span>{d.branding.monogram}<em>.</em></span>
         </SectionLink>
         <div className="footer-copy">
           <p><T text={d.footer.tagline} lang={lang} /></p>

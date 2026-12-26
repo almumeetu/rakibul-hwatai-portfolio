@@ -18,9 +18,9 @@ const notoBengali = Noto_Sans_Bengali({
 });
 
 export const metadata: Metadata = {
-  title: "Md. Rakibul Islam | Hwa Tai Industry — Siam Pro Dyechem Group",
+  title: "Md. Rakibul Islam — Sales & Business Development | Textile Chemicals",
   description:
-    "Manager — Sales & Business Development at Hwa Tai Industry (Siam Pro Dyechem Group). Dyes, auxiliaries & textile chemicals for Bangladesh.",
+    "Personal portfolio of Md. Rakibul Islam, Manager — Sales & Business Development specializing in textile dyes, auxiliaries, and wet-processing support in Bangladesh.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
