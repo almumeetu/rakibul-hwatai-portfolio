@@ -329,10 +329,10 @@ export const siteData: SiteData = {
     items: [
       { name: "ISO 14001:2015", desc: { en: "Environmental management certification for Siam Pro (Thailand) and Siam Takamatsu Chemical.", bn: "Siam Pro (Thailand) ও Siam Takamatsu Chemical-এর পরিবেশ ব্যবস্থাপনা সার্টিফিকেশন।" } },
       { name: "TGO CFO", desc: { en: "Organization carbon footprint certification awarded to Siam Pro (Thailand).", bn: "Siam Pro (Thailand)-কে দেওয়া প্রতিষ্ঠানের কার্বন ফুটপ্রিন্ট সার্টিফিকেশন।" } },
-      { name: "bluesign®", desc: { en: "Named in SPDG's ecological product-registration program.", bn: "SPDG-এর পরিবেশগত পণ্য রেজিস্ট্রেশন কর্মসূচিতে উল্লেখিত।" } },
-      { name: "OEKO-TEX®", desc: { en: "Named in SPDG's ecological product-registration program.", bn: "SPDG-এর পরিবেশগত পণ্য রেজিস্ট্রেশন কর্মসূচিতে উল্লেখিত।" } },
-      { name: "GOTS", desc: { en: "Named in SPDG's ecological product-registration program.", bn: "SPDG-এর পরিবেশগত পণ্য রেজিস্ট্রেশন কর্মসূচিতে উল্লেখিত।" } },
-      { name: "ZDHC", desc: { en: "Product registrations are listed for some group products.", bn: "গ্রুপের কিছু পণ্যের জন্য রেজিস্ট্রেশন তালিকাভুক্ত।" } },
+      { name: "bluesign®", desc: { en: "SPDG products are registered under the bluesign® system.", bn: "SPDG-এর পণ্য bluesign® সিস্টেমে নিবন্ধিত।" } },
+      { name: "OEKO-TEX®", desc: { en: "SPDG products carry OEKO-TEX® registrations.", bn: "SPDG-এর পণ্যে OEKO-TEX® রেজিস্ট্রেশন রয়েছে।" } },
+      { name: "GOTS", desc: { en: "SPDG products carry GOTS registrations.", bn: "SPDG-এর পণ্যে GOTS রেজিস্ট্রেশন রয়েছে।" } },
+      { name: "ZDHC", desc: { en: "Some SPDG products are registered with ZDHC.", bn: "SPDG-এর কিছু পণ্য ZDHC-তে নিবন্ধিত।" } },
     ],
   },
   contact: {
@@ -347,7 +347,7 @@ export const siteData: SiteData = {
           { en: "Road 7, Sector 4, Uttara", bn: "রোড ৭, সেক্টর ৪, উত্তরা" },
           { en: "Dhaka 1230, Bangladesh", bn: "ঢাকা ১২৩০, বাংলাদেশ" },
         ],
-        mapQuery: "Rahman Garden, House 3, Road 7, Sector 4, Uttara, Dhaka 1230, Bangladesh",
+        mapQuery: "Park Homes Rahman Garden, House 3, Road 7, Sector 4, Uttara, Dhaka 1230, Bangladesh",
       },
       {
         title: { en: "Hwa Tai Industry Factory", bn: "Hwa Tai Industry কারখানা" },
