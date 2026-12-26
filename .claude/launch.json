@@ -1,0 +1,13 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "rakibul-hwatai",
+      "url": "http://localhost:3000"
+    },
+    {
+      "name": "taisir-gms",
+      "url": "http://localhost:3001"
+    }
+  ]
+}
